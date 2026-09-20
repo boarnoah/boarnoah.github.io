@@ -1,5 +1,5 @@
 {{- /* Bundles the theme's CSS files, in order, into a single stylesheet. */ -}}
-{{- $files := slice "tokens" "base" "layout" "prose" "syntax" "code" }}
+{{- $files := slice "tokens" "base" "layout" "prose" "syntax" "code" "components" }}
 {{- $sheets := slice }}
 {{- range $files }}
   {{- with resources.Get (printf "css/%s.css" .) }}

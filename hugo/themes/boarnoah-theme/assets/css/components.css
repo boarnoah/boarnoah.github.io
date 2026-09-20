@@ -1,0 +1,53 @@
+/* Lists, pagination, post navigation. */
+.post-list, .term-list {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+.post-list li, .term-list li { margin: 0 0 var(--space-2); }
+
+.post-list time {
+  display: inline-block;
+  min-width: 6.5em;
+  margin-right: var(--space-2);
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+}
+.post-desc { display: block; padding-left: calc(6.5em + var(--space-2)); color: var(--muted); font-size: 0.95em; }
+
+/* Year headings in the archive stay quiet so titles lead. */
+.year-group h2 {
+  margin: var(--space-4) 0 var(--space-2);
+  color: var(--muted);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.term-list .count { color: var(--muted); font-family: var(--font-ui); font-size: 0.875rem; }
+.term-list .count::before { content: "("; }
+.term-list .count::after { content: ")"; }
+
+.pagination, .post-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  font-family: var(--font-ui);
+}
+.post-nav {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+.post-nav a { max-width: 48%; }
+.post-nav a:last-child { text-align: right; margin-left: auto; }
+.post-nav small { color: var(--muted); }
+
+@media (max-width: 30rem) {
+  .post-list time { display: block; min-width: 0; }
+  .post-desc { padding-left: 0; }
+}
+
+/* Grouped view uses short dates ("Apr 1"), so the date column can be narrower. */
+.year-group .post-list time { min-width: 4.5em; }
+.year-group .post-desc { padding-left: calc(4.5em + var(--space-2)); }

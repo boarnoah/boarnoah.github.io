@@ -1,0 +1,6 @@
+{{- /* Alphabetical list of taxonomy terms with post counts (context: the terms). */ -}}
+<ul class="term-list">
+  {{- range .Alphabetical }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span class="count">{{ .Count }}</span></li>
+  {{- end }}
+</ul>

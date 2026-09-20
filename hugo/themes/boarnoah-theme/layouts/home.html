@@ -3,7 +3,7 @@
 
   {{ with where site.RegularPages "Section" "posts" }}
     <h2>Recent posts</h2>
-    {{ partial "post-list.html" (first 5 .) }}
+    {{ partial "post-list.html" (dict "pages" (first 5 .ByDate.Reverse)) }}
     <p><a href="{{ ($.Site.GetPage "/posts").RelPermalink }}">All posts</a></p>
   {{ end }}
 

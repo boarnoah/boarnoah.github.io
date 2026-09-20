@@ -31,3 +31,6 @@ theme = 'boarnoah-theme'
 # Allow raw HTML (e.g. <kbd>, iframes) in markdown. This is a site-level choice.
 [markup.goldmark.renderer]
   unsafe = true
+
+[pagination]
+  pagerSize = 3

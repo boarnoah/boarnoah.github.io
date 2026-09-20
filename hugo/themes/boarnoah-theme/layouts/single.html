@@ -2,9 +2,13 @@
   <article>
     <h1>{{ .Title }}</h1>
     {{ if not .Date.IsZero }}
-      <p class="meta"><time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date | time.Format ":date_long" }}</time></p>
+      <p class="meta">
+        <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date | time.Format ":date_long" }}</time>
+        &middot; {{ .ReadingTime }} min read
+      </p>
     {{ end }}
     {{ .Content }}
     {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
   </article>
+  {{ partial "post-nav.html" . }}
 {{ end }}

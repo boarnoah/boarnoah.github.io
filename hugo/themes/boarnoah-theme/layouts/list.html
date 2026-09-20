@@ -1,5 +1,11 @@
 {{ define "main" }}
   <h1>{{ .Title }}</h1>
   {{ .Content }}
-  {{ partial "post-list.html" .Pages }}
+  {{ if eq .Kind "taxonomy" }}
+    {{ partial "term-list.html" .Data.Terms }}
+  {{ else }}
+    {{ $pager := .Paginate .Pages.ByDate.Reverse }}
+    {{ partial "post-list.html" (dict "pages" $pager.Pages "group" true) }}
+    {{ partial "pagination.html" $pager }}
+  {{ end }}
 {{ end }}

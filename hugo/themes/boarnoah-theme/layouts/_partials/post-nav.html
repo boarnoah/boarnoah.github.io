@@ -1,0 +1,10 @@
+{{- /*
+Older/newer links within the section (context: the page). Hugo's date-sorted
+sections put "previous" = older and "next" = newer.
+*/ -}}
+{{- if or .NextInSection .PrevInSection }}
+  <nav class="post-nav" aria-label="More posts">
+    {{- with .PrevInSection }}<a rel="prev" href="{{ .RelPermalink }}"><small>&larr; Older</small><br>{{ .LinkTitle }}</a>{{ else }}<span></span>{{ end }}
+    {{- with .NextInSection }}<a rel="next" href="{{ .RelPermalink }}"><small>Newer &rarr;</small><br>{{ .LinkTitle }}</a>{{ else }}<span></span>{{ end }}
+  </nav>
+{{- end }}

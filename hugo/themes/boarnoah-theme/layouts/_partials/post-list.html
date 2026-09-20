@@ -1,13 +1,34 @@
-{{- /* Renders a list of pages (context: a page collection). Newest first. */ -}}
-{{- with . }}
+{{- /*
+Renders a dated list of pages, newest first.
+
+@context {page collection} pages The pages to list (already sorted).
+@context {bool} group Group under year headings (uses "Jan 2" dates).
+*/ -}}
+{{- $group := .group }}
+{{- with .pages }}
+  {{- if $group }}
+    {{- range .GroupByDate "2006" }}
+      <section class="year-group">
+        <h2>{{ .Key }}</h2>
+        {{ template "post-list-items" (dict "pages" .Pages "layout" "Jan 2") }}
+      </section>
+    {{- end }}
+  {{- else }}
+    {{ template "post-list-items" (dict "pages" . "layout" "2006-01-02") }}
+  {{- end }}
+{{- else }}
+  <p>Nothing here yet.</p>
+{{- end }}
+
+{{- define "post-list-items" }}
+  {{- $layout := .layout }}
   <ul class="post-list">
-    {{- range .ByDate.Reverse }}
+    {{- range .pages }}
       <li>
-        {{- if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time> {{ end -}}
+        {{- if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format $layout }}</time>{{ end }}
         <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+        {{- with .Description }}<span class="post-desc">{{ . }}</span>{{ end }}
       </li>
     {{- end }}
   </ul>
-{{- else }}
-  <p>Nothing here yet.</p>
 {{- end }}

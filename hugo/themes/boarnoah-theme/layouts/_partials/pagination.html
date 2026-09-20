@@ -1,0 +1,8 @@
+{{- /* Prev/next controls for a paginator (context: the paginator). Hidden when there is one page. */ -}}
+{{- if gt .TotalPages 1 }}
+  <nav class="pagination" aria-label="Pagination">
+    {{- with .Prev }}<a rel="prev" href="{{ .URL }}">&larr; Newer</a>{{ else }}<span></span>{{ end }}
+    <span>Page {{ .PageNumber }} of {{ .TotalPages }}</span>
+    {{- with .Next }}<a rel="next" href="{{ .URL }}">Older &rarr;</a>{{ else }}<span></span>{{ end }}
+  </nav>
+{{- end }}
