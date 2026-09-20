@@ -10,4 +10,4 @@ excepteur excepteur pariatur nostrud qui irure ullamco.
 
 ## Gallery
 
-{{< gallery-figure src="/assets/images/home/meesha.png" caption="Meesha, watching Artemis II" width=300 >}}
+{{< gallery-figure src="/images/meesha.png" caption="Meesha, watching Artemis II" width=300 >}}

@@ -1,3 +1,39 @@
-baseURL = 'https://example.org/'
-languageCode = 'en-us'
-title = 'My New Hugo Site'
+baseURL = 'https://adipa.me/'
+locale = 'en-US'
+title = 'Adipa Wijayathilaka'
+theme = 'boarnoah-theme'
+
+# Site-owned configuration. The theme reads only from here (params, menus)
+# and from front matter; see themes/boarnoah-theme/README.md for the contract.
+
+[params]
+  description = 'Personal site and blog of Adipa Wijayathilaka.'
+  # Shown in the header/footer and feed metadata.
+  [params.author]
+    name = 'Adipa Wijayathilaka'
+  # Rendered by the theme as a plain list of links.
+  [[params.links]]
+    name = 'LinkedIn'
+    handle = 'adipaw'
+    url = 'https://www.linkedin.com/in/adipaw'
+  [[params.links]]
+    name = 'GitHub'
+    handle = 'boarnoah'
+    url = 'https://github.com/boarnoah'
+  [[params.links]]
+    name = 'YouTube'
+    handle = 'boarnoah'
+    url = 'https://www.youtube.com/@boarnoah'
+
+[[menus.main]]
+  name = 'Home'
+  pageRef = '/'
+  weight = 10
+[[menus.main]]
+  name = 'Posts'
+  pageRef = '/posts'
+  weight = 20
+[[menus.main]]
+  name = 'Tags'
+  pageRef = '/tags'
+  weight = 30

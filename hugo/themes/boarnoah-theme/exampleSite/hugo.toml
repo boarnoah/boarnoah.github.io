@@ -1,0 +1,26 @@
+baseURL = 'https://example.org/'
+locale = 'en-US'
+title = 'Example Site'
+theme = 'boarnoah-theme'
+
+[params]
+  description = 'Example site for boarnoah-theme.'
+  [params.author]
+    name = 'Example Author'
+  [[params.links]]
+    name = 'GitHub'
+    handle = 'example'
+    url = 'https://github.com/example'
+
+[[menus.main]]
+  name = 'Home'
+  pageRef = '/'
+  weight = 10
+[[menus.main]]
+  name = 'Posts'
+  pageRef = '/posts'
+  weight = 20
+[[menus.main]]
+  name = 'Tags'
+  pageRef = '/tags'
+  weight = 30
