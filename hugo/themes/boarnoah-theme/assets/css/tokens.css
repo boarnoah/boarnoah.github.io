@@ -1,0 +1,47 @@
+/* Design tokens. Every colour, size and font in the theme comes from here. */
+:root {
+  color-scheme: light dark;
+
+  /* Colour: light */
+  --bg: #fdfdfc;
+  --fg: #222;
+  --muted: #6b6b6b;
+  --border: #dcdcd8;
+  --link: #0b5cad;
+  --link-visited: #6b3fa0;
+  --link-hover: #083f78;
+  --surface: #f3f3f0; /* code blocks, quotes, table stripes */
+  --focus: #0b5cad;
+
+  /* Type */
+  --font-body: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --text-base: 1.125rem;
+  --leading: 1.6;
+
+  /* Space and measure */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --measure: 40rem;  /* prose column */
+  --wide: 60rem;     /* room for wide images (used later) */
+  --gutter: 1rem;
+  --radius: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161a;
+    --fg: #d9dbe0;
+    --muted: #9198a3;
+    --border: #2d3138;
+    --link: #6cb0ff;
+    --link-visited: #b39af0;
+    --link-hover: #a3cdff;
+    --surface: #1d2026;
+    --focus: #6cb0ff;
+  }
+}

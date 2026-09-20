@@ -1,4 +1,14 @@
-{{- with resources.Get "css/main.css" }}
+{{- /* Bundles the theme's CSS files, in order, into a single stylesheet. */ -}}
+{{- $files := slice "tokens" "base" "layout" }}
+{{- $sheets := slice }}
+{{- range $files }}
+  {{- with resources.Get (printf "css/%s.css" .) }}
+    {{- $sheets = $sheets | append . }}
+  {{- else }}
+    {{- errorf "boarnoah-theme: missing css/%s.css" . }}
+  {{- end }}
+{{- end }}
+{{- with resources.Concat "css/bundle.css" $sheets }}
   {{- if hugo.IsDevelopment }}
     <link rel="stylesheet" href="{{ .RelPermalink }}">
   {{- else }}

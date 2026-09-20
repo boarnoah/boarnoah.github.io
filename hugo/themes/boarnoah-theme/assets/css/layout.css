@@ -1,0 +1,71 @@
+/* Page frame: one centred column, header on top, footer at the bottom. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.site-header, main, .site-footer {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -4rem;
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  z-index: 10;
+}
+.skip-link:focus { top: var(--space-2); }
+
+/* Header: title left, nav right, wraps on narrow screens. */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-4) var(--space-3);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-ui);
+}
+
+.site-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.site-title a, .site-title a:visited { color: var(--fg); text-decoration: none; }
+
+.site-header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-header nav a, .site-header nav a:visited { color: var(--muted); text-decoration: none; }
+.site-header nav a:hover { color: var(--fg); text-decoration: underline; }
+.site-header nav a[aria-current="page"] { color: var(--fg); font-weight: 600; }
+.site-header nav a.ancestor { color: var(--fg); }
+
+main { flex: 1; }
+
+.site-footer {
+  margin-top: var(--space-5);
+  padding-block: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+}
+.site-footer p { margin: 0; }
+.site-footer a, .site-footer a:visited { color: inherit; }
