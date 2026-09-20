@@ -11,6 +11,7 @@ theme = 'boarnoah-theme'
 
 [params]
   description = 'Personal site and blog of Adipa Wijayathilaka.'
+  sourceURL = 'https://github.com/boarnoah/boarnoah.github.io'
   # Shown in the header/footer and feed metadata.
   [params.author]
     name = 'Adipa Wijayathilaka'

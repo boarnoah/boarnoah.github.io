@@ -1,1 +1,3 @@
-<p>&copy; {{ now.Year }}{{ with site.Params.author.name }} {{ . }}{{ end }}</p>
+<p>&copy; {{ now.Year }}{{ with site.Params.author.name }} {{ . }}{{ end }}
+{{- with site.Params.sourceURL }} &middot; <a href="{{ . }}">Source</a>{{ end }}
+&middot; Powered by <a href="https://gohugo.io/">Hugo</a></p>

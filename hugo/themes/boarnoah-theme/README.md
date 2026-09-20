@@ -21,6 +21,7 @@ The theme is generic; the site is personal. Rules:
 |---|---|
 | `params.description` | Default meta description |
 | `params.author.name` | Footer / feed author |
+| `params.sourceURL` | Optional "Source" link in the footer |
 | `params.links` | List of `{name, handle, url}` rendered as a link list |
 | `menus.main` | Header navigation |
 
