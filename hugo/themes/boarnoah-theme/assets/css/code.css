@@ -1,0 +1,36 @@
+/* Inline code and fenced blocks. Token colours are in syntax.css. */
+code, kbd, samp, pre {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+:not(pre) > code {
+  padding: 0.1em 0.35em;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+pre {
+  padding: var(--space-3);
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  line-height: 1.45;
+  tab-size: 4;
+}
+pre code { padding: 0; background: none; font-size: inherit; }
+
+/* Hugo wraps highlighted blocks in .highlight > pre.chroma */
+.highlight { margin-bottom: var(--space-3); }
+.highlight pre { margin: 0; }
+.chroma { background: var(--surface); }
+.chroma .lntable { width: auto; overflow: auto; display: block; }
+.chroma .hl { display: block; width: 100%; background: color-mix(in srgb, var(--focus) 15%, transparent); }
+
+kbd {
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}

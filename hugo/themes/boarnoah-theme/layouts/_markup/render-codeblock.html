@@ -1,0 +1,8 @@
+{{- /*
+Fenced code blocks. Hugo does not merge a theme's [markup] config into the
+site, so the theme opts into class-based highlighting here rather than
+requiring markup.highlight.noClasses=false in every site. Colours come from
+assets/css/syntax.css.
+*/ -}}
+{{- $result := transform.HighlightCodeBlock . (dict "noClasses" false) -}}
+{{- $result.Wrapped -}}

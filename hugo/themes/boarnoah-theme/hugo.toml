@@ -1,5 +1,7 @@
 # Theme defaults only. Anything personal (title, menus, links, author)
 # belongs in the site's hugo.toml.
+#
+# Note: Hugo does not merge a theme's [markup] config into the site.
 
 [module]
   [module.hugoVersion]

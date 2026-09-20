@@ -27,3 +27,16 @@ The theme is generic; the site is personal. Rules:
 
 `exampleSite/` shows a working configuration; build it with
 `hugo -s themes/boarnoah-theme/exampleSite --themesDir ../..`.
+
+## Code highlighting
+
+Fenced code blocks are rendered by the theme's `render-codeblock` hook, which
+emits Chroma CSS classes (Hugo doesn't merge a theme's `[markup]` config, so the
+theme can't rely on `markup.highlight.noClasses`). Token colours live in
+`assets/css/syntax.css` (light + dark); regenerate with
+`scripts/gen-syntax-css.sh [light-style] [dark-style]`.
+
+## Raw HTML in markdown
+
+Off by default in Hugo. If a site wants `<kbd>`, iframes, etc. it should set
+`markup.goldmark.renderer.unsafe = true` in its own `hugo.toml` (see `exampleSite/`).

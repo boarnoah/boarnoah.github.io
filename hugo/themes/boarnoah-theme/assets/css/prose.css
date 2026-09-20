@@ -1,0 +1,58 @@
+/* Long-form text: headings, paragraphs, lists, quotes, tables. */
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  font-family: var(--font-ui);
+  line-height: 1.25;
+  margin: var(--space-5) 0 var(--space-3);
+}
+main h1 { font-size: 2rem; margin-top: 0; }
+main h2 { font-size: 1.5rem; }
+main h3 { font-size: 1.25rem; }
+main h4, main h5, main h6 { font-size: 1rem; }
+
+main p, main ul, main ol, main dl, main blockquote, main table, main figure, main pre {
+  margin-block: 0 var(--space-3);
+}
+
+main ul, main ol { padding-left: 1.5em; }
+main li + li { margin-top: var(--space-1); }
+main li > ul, main li > ol { margin-top: var(--space-1); margin-bottom: 0; }
+
+main blockquote {
+  margin-inline: 0;
+  padding: var(--space-1) var(--space-3);
+  border-left: 3px solid var(--border);
+  color: var(--muted);
+}
+main blockquote > :last-child { margin-bottom: 0; }
+
+main hr {
+  margin-block: var(--space-4);
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Tables scroll instead of blowing out the column. */
+main table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+main th, main td {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border);
+  text-align: left;
+}
+main th { background: var(--surface); font-family: var(--font-ui); }
+
+/* Post header meta (date, tags). */
+.meta, .terms {
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+}
+.meta { margin-top: calc(-1 * var(--space-2)); }
+
+/* Anchors Hugo puts on headings. */
+main :is(h2, h3, h4)[id] { scroll-margin-top: var(--space-4); }

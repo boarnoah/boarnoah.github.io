@@ -27,3 +27,7 @@ theme = 'boarnoah-theme'
   name = 'Tags'
   pageRef = '/tags'
   weight = 30
+
+# Allow raw HTML (e.g. <kbd>, iframes) in markdown. This is a site-level choice.
+[markup.goldmark.renderer]
+  unsafe = true
