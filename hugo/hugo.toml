@@ -3,6 +3,9 @@ locale = 'en-US'
 title = 'Adipa Wijayathilaka'
 theme = 'boarnoah-theme'
 
+[taxonomies]
+  tag = 'tags'
+
 # Site-owned configuration. The theme reads only from here (params, menus)
 # and from front matter; see themes/boarnoah-theme/README.md for the contract.
 

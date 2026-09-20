@@ -3,6 +3,9 @@ locale = 'en-US'
 title = 'Example Site'
 theme = 'boarnoah-theme'
 
+[taxonomies]
+  tag = 'tags'
+
 [params]
   description = 'Example site for boarnoah-theme.'
   [params.author]

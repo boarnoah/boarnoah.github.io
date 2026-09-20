@@ -1,0 +1,28 @@
+{{- /*
+Renders the given menu. Nested entries are supported.
+
+@context {page} page The current page.
+@context {string} menuID The menu ID.
+*/ -}}
+{{- $page := .page }}
+{{- with index site.Menus .menuID }}
+  <nav aria-label="Main">
+    <ul>
+      {{- template "menu-entries" (dict "page" $page "entries" .) }}
+    </ul>
+  </nav>
+{{- end }}
+
+{{- define "menu-entries" }}
+  {{- $page := .page }}
+  {{- range .entries }}
+    <li>
+      <a href="{{ .URL }}"
+        {{- if $page.IsMenuCurrent .Menu . }} class="active" aria-current="page"
+        {{- else if $page.HasMenuCurrent .Menu . }} class="ancestor"{{ end }}>{{ .Name }}</a>
+      {{- with .Children }}
+        <ul>{{ template "menu-entries" (dict "page" $page "entries" .) }}</ul>
+      {{- end }}
+    </li>
+  {{- end }}
+{{- end }}

@@ -1,0 +1,13 @@
+{{- /* Renders a list of pages (context: a page collection). Newest first. */ -}}
+{{- with . }}
+  <ul class="post-list">
+    {{- range .ByDate.Reverse }}
+      <li>
+        {{- if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time> {{ end -}}
+        <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      </li>
+    {{- end }}
+  </ul>
+{{- else }}
+  <p>Nothing here yet.</p>
+{{- end }}

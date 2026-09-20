@@ -1,0 +1,9 @@
+{{- /* Renders params.links, if any. */ -}}
+{{- with site.Params.links }}
+  <h2>Links</h2>
+  <ul>
+    {{- range . }}
+      <li><a href="{{ .url }}">{{ .name }}{{ with .handle }} ({{ . }}){{ end }}</a></li>
+    {{- end }}
+  </ul>
+{{- end }}

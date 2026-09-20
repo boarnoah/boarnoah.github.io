@@ -1,0 +1,11 @@
+{{ define "main" }}
+  {{ with .Content }}{{ . }}{{ end }}
+
+  {{ with where site.RegularPages "Section" "posts" }}
+    <h2>Recent posts</h2>
+    {{ partial "post-list.html" (first 5 .) }}
+    <p><a href="{{ ($.Site.GetPage "/posts").RelPermalink }}">All posts</a></p>
+  {{ end }}
+
+  {{ partial "links.html" . }}
+{{ end }}

@@ -1,0 +1,11 @@
+{{- /*
+Renders the terms of a taxonomy assigned to a page.
+
+@context {page} page The current page.
+@context {string} taxonomy The taxonomy.
+*/ -}}
+{{- with .page.GetTerms .taxonomy }}
+  <p class="terms">{{ (index . 0).Parent.LinkTitle }}:
+    {{- range $i, $t := . }}{{ if $i }},{{ end }} <a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}
+  </p>
+{{- end }}
